@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGACY | دار العطور الفاخرة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0D',
+            charcoal: '#141418',
+            gold: '#D4AF37',
+            ivory: '#F4EDE2',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0B0B0D; color: #F4EDE2; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    .italic-luxury { font-style: italic; font-family: 'Playfair Display', 'Cairo', serif; }
+    .gold-gradient {
+      background: linear-gradient(135deg, #F3DF9B 0%, #D4AF37 50%, #9E7C1E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B38E22 100%);
+      color: #0B0B0D;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35); }
+    .card-luxury {
+      background: #141418;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card-luxury:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.55); }
+    .fade-in { animation: fadeIn 0.35s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .custom-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.55) transparent;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #E5C158, #9E7C1E);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover { background: #F3DF9B; }
+
+    /* مقاسات دقيقة للموبايل */
+    @media (max-width: 639px) {
+      .mobile-modal-card { padding: 1rem !important; border-radius: 1rem !important; gap: 0.875rem !important; }
+      .mobile-modal-title { font-size: 1.25rem !important; line-height: 1.35 !important; }
+      .mobile-img-stage { height: 12.25rem !important; }
+      .mobile-price { font-size: 1.2rem !important; }
+      .mobile-btn-lg { padding-top: 0.65rem !important; padding-bottom: 0.65rem !important; font-size: 0.8125rem !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- شريط الإعلانات العلوي -->
+  <div id="announcement-bar" class="hidden w-full bg-gradient-to-r from-[#1A160C] via-[#261E0D] to-[#1A160C] border-b border-gold/30 px-3 py-1.5 sm:py-2 text-center">
+    <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 flex-wrap text-[11px] sm:text-sm text-ivory">
+      <img id="announcement-img" src="" alt="" class="hidden w-5 h-5 sm:w-6 sm:h-6 rounded object-cover border border-gold/40">
+      <span id="announcement-text" class="font-semibold tracking-wide"></span>
+    </div>
+  </div>
+
+  <!-- الهيدر -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <span class="text-xl sm:text-3xl font-bold italic-luxury gold-gradient tracking-wider truncate">LEGACY</span>
+        <span class="hidden sm:inline text-xs text-ivory/60 border-r border-gold/30 pr-3 italic">للعطور الفاخرة</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="openQuizModal()"
+          class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold border border-gold/55 bg-gold/10 text-gold hover:bg-gold/20 transition whitespace-nowrap">
+          ✦ اعرف عطرك
+        </button>
+
+        <button onclick="openProfileOrLogin()" id="profile-btn"
+          class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold border border-gold/45 text-gold hover:bg-gold/10 transition whitespace-nowrap">
+          تسجيل الدخول
+        </button>
+
+        <button onclick="openCart()" class="relative btn-gold px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+          <span>السلة</span>
+          <span id="cart-count" class="bg-obsidian text-gold rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center text-[10px] sm:text-xs">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 w-full fade-in">
+    <section class="relative w-full h-28 sm:h-44 md:h-52 overflow-hidden border-b border-gold/25 bg-obsidian flex items-center justify-center">
+      <img
+        id="hero-banner-img"
+        src="./legacy-banner.jpg"
+        alt="LEGACY"
+        class="w-full h-full object-cover object-center"
+        onerror="showBannerFallback()"
+      >
+      <div id="banner-fallback" class="hidden flex flex-col items-center justify-center text-center px-4 select-none z-10">
+        <span class="text-gold/80 text-sm sm:text-lg tracking-[0.35em] mb-0.5 sm:mb-1">♛</span>
+        <span class="text-2xl sm:text-5xl font-bold italic-luxury gold-gradient tracking-[0.18em]">LEGACY</span>
+        <span class="text-[10px] sm:text-sm text-gold/80 tracking-[0.25em] italic-luxury mt-0.5 sm:mt-1">Leave Your Mark</span>
+      </div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian via-transparent to-obsidian opacity-70"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-10 bg-gradient-to-t from-obsidian to-transparent"></div>
+    </section>
+
+    <div id="products-shell" class="max-w-3xl mx-auto px-3 sm:px-4 py-5 sm:py-8 transition-all duration-300">
+      <!-- شريط تبديل شكل عرض المنتجات -->
+      <div class="flex items-center justify-between gap-2 mb-4 sm:mb-5">
+        <span class="text-[11px] sm:text-xs text-ivory/55 italic">اختر طريقة العرض</span>
+        <div class="inline-flex items-center p-0.5 sm:p-1 rounded-full bg-charcoal border border-gold/25">
+          <button type="button" id="view-list-btn" onclick="setViewMode('list')"
+            class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 bg-gold text-obsidian">
+            <span>☰</span>
+            <span>قائمة</span>
+          </button>
+          <button type="button" id="view-grid-btn" onclick="setViewMode('grid')"
+            class="px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 text-ivory/75 hover:text-gold">
+            <span>❖</span>
+            <span>شبكة فاخرة</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="products-list" class="flex flex-col gap-3.5 sm:gap-5"></div>
+    </div>
+  </main>
+
+  <!-- مودال اعرف عطرك -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-luxury mobile-modal-card custom-scroll w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 fade-in space-y-4 sm:space-y-5">
+      <div class="flex items-start justify-between border-b border-gold/20 pb-2.5 sm:pb-3">
+        <div>
+          <h3 class="mobile-modal-title text-2xl font-bold italic-luxury gold-gradient">اعرف عطرك</h3>
+          <p id="quiz-step-label" class="text-[11px] sm:text-xs text-ivory/60 italic mt-0.5">السؤال 1 من 3</p>
+        </div>
+        <button onclick="closeQuizModal()" class="text-ivory/60 hover:text-gold text-2xl leading-none">×</button>
+      </div>
+
+      <div class="w-full h-1.5 rounded-full bg-obsidian overflow-hidden border border-gold/15">
+        <div id="quiz-progress" class="h-full bg-gradient-to-r from-[#E5C158] to-[#9E7C1E] transition-all duration-300" style="width: 33.33%"></div>
+      </div>
+
+      <div id="quiz-body" class="space-y-3 sm:space-y-4"></div>
+
+      <div id="quiz-footer" class="flex items-center justify-between pt-2 border-t border-gold/15">
+        <button type="button" id="quiz-prev-btn" onclick="prevQuizStep()"
+          class="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold border border-gold/30 text-ivory/80 hover:border-gold disabled:opacity-35">
+          السابق
+        </button>
+        <button type="button" id="quiz-restart-btn" onclick="resetQuiz()"
+          class="hidden px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold border border-gold/40 text-gold hover:bg-gold/10">
+          إعادة الاختبار
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال تفاصيل المنتج -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-luxury mobile-modal-card custom-scroll w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-6 fade-in flex flex-col gap-5">
+      <div class="flex items-start justify-between border-b border-gold/20 pb-2.5 sm:pb-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="modal-prod-name" class="mobile-modal-title text-2xl font-bold italic-luxury gold-gradient"></h3>
+            <span id="modal-stock-badge" class="hidden text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full border border-gold/40 bg-obsidian/90 text-gold/90 font-bold">
+              نفدت الكمية
+            </span>
+          </div>
+          <p id="modal-prod-size-hint" class="text-[11px] sm:text-xs text-ivory/50 italic mt-0.5"></p>
+        </div>
+        <button onclick="closeProductModal()" class="text-ivory/60 hover:text-gold text-2xl leading-none">×</button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="mobile-img-stage relative w-full h-60 rounded-xl bg-obsidian border border-gold/25 flex items-center justify-center overflow-hidden">
+          <img id="modal-prod-image" src="" alt="" class="hidden w-full h-full object-cover transition duration-300">
+          <span id="modal-prod-placeholder" class="text-gold text-4xl sm:text-5xl italic-luxury">L</span>
+
+          <div id="modal-soldout-overlay" class="hidden absolute inset-0 bg-obsidian/55 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
+            <span class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-gold/60 bg-obsidian/90 text-gold text-xs sm:text-sm font-bold tracking-wide shadow-lg">
+              نفدت الكمية حالياً
+            </span>
+          </div>
+
+          <button id="prev-img-btn" type="button" onclick="prevImage()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">
+            →
+          </button>
+          <button id="next-img-btn" type="button" onclick="nextImage()"
+            class="hidden absolute left-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">
+            ←
+          </button>
+        </div>
+        <div id="modal-thumbs" class="custom-scroll flex gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <div>
+        <p id="modal-prod-price" class="mobile-price text-2xl font-bold text-gold"></p>
+      </div>
+
+      <div>
+        <p class="text-[11px] sm:text-xs text-ivory/70 mb-1.5 sm:mb-2">اختر الحجم:</p>
+        <div id="modal-variants" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <button id="modal-add-btn" class="mobile-btn-lg w-full btn-gold py-3 rounded-xl font-bold text-sm">
+        إضافة إلى السلة
+      </button>
+
+      <!-- نموذج بلّغني لما يتوفر -->
+      <div id="restock-box" class="hidden bg-obsidian/80 border border-gold/30 rounded-xl p-3 sm:p-4 space-y-2">
+        <p class="text-xs font-bold text-gold">بلّغني أول ما العطر يتوفر</p>
+        <form id="restock-form" class="space-y-2">
+          <input type="text" id="restock-name" placeholder="اسمك (اختياري)"
+            class="w-full bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
+          <div class="flex gap-2">
+            <input type="tel" id="restock-phone" required placeholder="رقم الموبايل / واتساب"
+              class="flex-1 bg-charcoal border border-gold/30 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
+            <button type="submit" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">
+              بلّغني
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="border-t border-gold/20 pt-3 sm:pt-4">
+        <p class="text-xs text-gold/80 font-bold mb-1.5 sm:mb-2">الوصف</p>
+        <div id="modal-prod-desc" dir="rtl" class="text-xs sm:text-sm text-ivory/80 leading-relaxed italic flex flex-col gap-1 w-full"></div>
+      </div>
+
+      <!-- قسم تقييمات العملاء -->
+      <div class="border-t border-gold/20 pt-3 sm:pt-4 space-y-2.5 sm:space-y-3">
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-gold/90 font-bold">تقييمات العملاء</p>
+          <span id="modal-reviews-avg" class="text-[11px] sm:text-xs text-ivory/70"></span>
+        </div>
+
+        <div id="modal-reviews-list" class="space-y-2 max-h-44 overflow-y-auto custom-scroll"></div>
+
+        <form id="review-form" class="bg-obsidian/70 border border-gold/20 rounded-xl p-3 space-y-2">
+          <p class="text-[11px] font-bold text-gold/90">أضف تقييمك</p>
+          <div class="flex items-center justify-between gap-2">
+            <input type="text" id="rev-name" required placeholder="اسمك"
+              class="flex-1 bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
+            <div id="star-picker" class="flex items-center gap-0.5 text-base sm:text-lg cursor-pointer select-none" dir="ltr"></div>
+          </div>
+          <textarea id="rev-comment" required rows="2" placeholder="اكتب رأيك في العطر..."
+            class="w-full bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold"></textarea>
+          <button type="submit" class="w-full py-1.5 rounded-lg border border-gold/45 text-gold text-xs font-bold hover:bg-gold/10 transition">
+            إرسال التقييم
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال البروفايل -->
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-luxury mobile-modal-card custom-scroll w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-6 fade-in space-y-4 sm:space-y-5">
+      <div class="flex items-start justify-between border-b border-gold/20 pb-2.5 sm:pb-3">
+        <div>
+          <h3 class="mobile-modal-title text-2xl font-bold italic-luxury gold-gradient">حسابي</h3>
+          <p class="text-[11px] sm:text-xs text-ivory/50 italic">بياناتك ومتابعة طلباتك</p>
+        </div>
+        <button onclick="closeProfile()" class="text-ivory/60 hover:text-gold text-2xl leading-none">×</button>
+      </div>
+
+      <div class="bg-obsidian/70 border border-gold/20 rounded-xl p-3.5 sm:p-4 space-y-1.5 sm:space-y-2 text-xs sm:text-sm">
+        <div class="flex justify-between items-center mb-1">
+          <span class="text-gold font-bold">بيانات العميل</span>
+          <button type="button" onclick="logoutCustomer()" class="text-xs text-red-400 hover:underline">تسجيل خروج</button>
+        </div>
+        <p><span class="text-ivory/50">الاسم:</span> <span id="prof-name" class="font-bold"></span></p>
+        <p id="prof-email-row" class="hidden"><span class="text-ivory/50">البريد:</span> <span id="prof-email" class="font-bold"></span></p>
+        <p><span class="text-ivory/50">الموبايل:</span> <span id="prof-phone" class="font-bold"></span></p>
+        <p><span class="text-ivory/50">العنوان:</span> <span id="prof-address" class="font-bold"></span></p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs sm:text-sm font-bold text-amber-300">⏳ أوردرات قيد التنفيذ</h4>
+        <div id="prof-pending-orders" class="space-y-2"></div>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="text-xs sm:text-sm font-bold text-emerald-400">✅ أوردرات تمت</h4>
+        <div id="prof-completed-orders" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال السلة -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-luxury mobile-modal-card w-full max-w-md rounded-2xl p-6 fade-in space-y-3.5 sm:space-y-4">
+      <div class="flex items-center justify-between border-b border-gold/20 pb-2.5 sm:pb-3">
+        <h3 class="mobile-modal-title text-xl font-bold italic-luxury gold-gradient">سلة المشتريات</h3>
+        <button onclick="closeCart()" class="text-ivory/60 hover:text-gold text-xl">×</button>
+      </div>
+
+      <div id="cart-items" class="custom-scroll space-y-2.5 max-h-48 overflow-y-auto"></div>
+
+      <div id="promo-box" class="bg-obsidian/70 border border-gold/20 rounded-xl p-3 space-y-2">
+        <label class="block text-xs text-ivory/75">عندك كود خصم؟</label>
+        <div class="flex gap-2">
+          <input type="text" id="cart-promo-input" dir="rtl" placeholder="أدخل كود الخصم"
+            class="flex-1 uppercase bg-charcoal border border-gold/30 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
+          <button type="button" onclick="applyPromoCode()" class="px-3 py-1.5 rounded-lg border border-gold/50 text-gold text-xs font-bold hover:bg-gold/10 shrink-0">
+            تطبيق
+          </button>
+        </div>
+        <div id="promo-feedback" class="hidden text-[11px] flex items-center justify-between"></div>
+      </div>
+
+      <div class="border-t border-gold/20 pt-2.5 sm:pt-3 space-y-1 text-xs sm:text-sm">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-ivory/65">
+          <span>المجموع قبل الخصم:</span>
+          <span id="cart-subtotal">0 ج.م</span>
+        </div>
+        <div id="cart-discount-row" class="hidden flex items-center justify-between text-[11px] sm:text-xs text-emerald-300">
+          <span>الخصم (<span id="cart-discount-code"></span>):</span>
+          <span id="cart-discount-amount">- 0 ج.م</span>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-ivory/90 font-bold">الإجمالي النهائي:</span>
+          <span id="cart-total" class="text-base sm:text-lg font-bold text-gold">0 ج.م</span>
+        </div>
+      </div>
+
+      <button onclick="startCheckout()" id="checkout-btn" class="mobile-btn-lg w-full btn-gold py-2.5 rounded-xl font-bold text-sm">
+        إتمام الطلب
+      </button>
+    </div>
+  </div>
+
+  <!-- مودال تسجيل الدخول / إنشاء حساب / إتمام الطلب -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="card-luxury mobile-modal-card w-full max-w-md rounded-2xl p-6 fade-in space-y-3.5">
+      <div class="flex items-center justify-between border-b border-gold/20 pb-2.5 sm:pb-3">
+        <h3 id="login-modal-title" class="mobile-modal-title text-xl font-bold italic-luxury gold-gradient">تسجيل الدخول لإتمام الطلب</h3>
+        <button onclick="closeLogin()" class="text-ivory/60 hover:text-gold text-xl">×</button>
+      </div>
+
+      <div id="auth-tabs" class="grid grid-cols-2 rounded-xl bg-obsidian p-1 border border-gold/20 text-xs sm:text-sm font-bold">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg btn-gold">تسجيل دخول</button>
+        <button type="button" id="auth-tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-ivory/75 hover:text-gold">إنشاء حساب</button>
+      </div>
+
+      <div id="auth-error-box" class="hidden rounded-xl border border-red-500/45 bg-red-950/60 px-3 py-2 text-xs font-semibold text-red-200"></div>
+
+      <!-- فورم تسجيل الدخول بالحساب -->
+      <form id="auth-login-form" class="space-y-3" novalidate>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">البريد الإلكتروني</label>
+          <input type="email" id="login-email" autocomplete="email" placeholder="name@example.com"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">كلمة المرور</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <button type="submit" class="mobile-btn-lg w-full btn-gold py-2.5 rounded-xl font-bold text-sm">دخول</button>
+      </form>
+
+      <!-- فورم إنشاء حساب جديد -->
+      <form id="auth-signup-form" class="hidden space-y-2.5" novalidate>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">الاسم الكامل</label>
+          <input type="text" id="signup-name" autocomplete="name"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">البريد الإلكتروني</label>
+          <input type="email" id="signup-email" autocomplete="email" placeholder="name@example.com"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">رقم الموبايل / واتساب (11 رقم)</label>
+          <input type="tel" id="signup-phone" autocomplete="tel" placeholder="01xxxxxxxxx"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">العنوان بالتفصيل</label>
+          <input type="text" id="signup-address" autocomplete="street-address"
+            class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs text-ivory/80 mb-1">كلمة المرور</label>
+            <input type="password" id="signup-password" autocomplete="new-password"
+              class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label class="block text-xs text-ivory/80 mb-1">تأكيد كلمة المرور</label>
+            <input type="password" id="signup-confirm" autocomplete="new-password"
+              class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+          </div>
+        </div>
+        <button type="submit" class="mobile-btn-lg w-full btn-gold py-2.5 rounded-xl font-bold text-sm">إنشاء الحساب وحفظ البيانات</button>
+      </form>
+
+      <!-- فورم تأكيد بيانات الشحن وإرسال الأوردر -->
+      <form id="login-order-form" class="hidden space-y-3" novalidate>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">الاسم الكامل</label>
+          <input type="text" id="cust-name" required class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">رقم الموبايل / واتساب</label>
+          <input type="tel" id="cust-phone" required class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs text-ivory/80 mb-1">العنوان بالتفصيل</label>
+          <input type="text" id="cust-address" required class="w-full bg-obsidian border border-gold/30 rounded-lg px-3 py-2 text-xs sm:text-sm text-ivory focus:outline-none focus:border-gold">
+        </div>
+        <button type="submit" id="login-submit-btn" class="mobile-btn-lg w-full btn-gold py-2.5 rounded-xl font-bold text-sm mt-2">تأكيد وإرسال الأوردر</button>
+        <p id="checkout-auth-hint" class="text-center text-xs text-ivory/65 pt-1">
+          معندكش حساب؟
+          <button type="button" onclick="openAuthModalFromCheckout('signup')" class="text-gold font-bold hover:underline">
+            إنشاء حساب
+          </button>
+          <span class="mx-1 text-ivory/35">|</span>
+          <button type="button" onclick="openAuthModalFromCheckout('login')" class="text-gold/90 hover:underline">
+            تسجيل دخول
+          </button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-charcoal border border-gold text-gold px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm shadow-xl z-50 whitespace-nowrap"></div>
+
+  <footer class="border-t border-gold/15 py-5 sm:py-6 text-center text-[11px] sm:text-xs text-ivory/40 italic">
+    © 2026 LEGACY Parfums
+  </footer>
+
+  <script>
+    const USERS_STORAGE_KEY = 'legacy_users_v1';
+    const CURRENT_USER_STORAGE_KEY = 'legacy_current_user_v1';
+
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "Noir Royal | نوار رويال",
+        description: "INSPIRED BY (Noir Royal)\nTop Note: Pink Pepper\nHeart Note: Warm Amber\nBase Note: Soft Oud",
+        inStock: true,
+        images: [],
+        defaultImageIdx: 0,
+        variants: [
+          { size: "30ml", price: 620 },
+          { size: "50ml", price: 950 }
+        ]
+      }
+    ];
+
+    const quizSteps = [
+      {
+        key: 'occasion',
+        title: 'إمتى هتستخدم العطر أكتر؟',
+        subtitle: 'اختيار الوقت يساعدنا نرشّح لك تركيز وتوازن مناسب.',
+        options: [
+          { value: 'daily', label: 'استخدام يومي ودوام', hint: 'مريح ونظيف', keywords: ['fresh', 'clean', 'citrus', 'حمضيات', 'مسك', 'بحري', 'يومي'] },
+          { value: 'evening', label: 'سهرات ومناسبات خاصة', hint: 'حضور قوي', keywords: ['oud', 'عود', 'amber', 'عنبر', 'tobacco', 'تبغ', 'ليلي', 'royal', 'ملكي'] },
+          { value: 'formal', label: 'اجتماعات وستايل رسمي', hint: 'أنيق ومتزن', keywords: ['woody', 'خشبي', 'iris', 'pepper', 'فلفل', 'رسمي'] },
+          { value: 'any', label: 'عطر ينفع لكل الأوقات', hint: 'مرونة كاملة', keywords: ['vanilla', 'فانيليا', 'musk', 'مسك', 'amber', 'عنبر'] }
+        ]
+      },
+      {
+        key: 'vibe',
+        title: 'أقرب نوتات لقلبك إيه؟',
+        subtitle: 'اختر الطابع اللي يعبّر عن ذوقك.',
+        options: [
+          { value: 'woody', label: 'خشبي وشرقي فخم', hint: 'عود، صندل، عنبر', keywords: ['عود', 'oud', 'عنبر', 'amber', 'صندل', 'sandal', 'بخور'] },
+          { value: 'fresh', label: 'منعش وحمضي', hint: 'برغموت، ليمون، نسيم', keywords: ['حمضيات', 'citrus', 'ليمون', 'bergamot', 'بحري', 'fresh', 'منعش'] },
+          { value: 'sweet', label: 'دافئ وحلو', hint: 'فانيليا، كراميل، توابل', keywords: ['فانيليا', 'vanilla', 'سكر', 'caramel', 'قهوة', 'coffee', 'حلو'] },
+          { value: 'floral', label: 'زهري راقٍ', hint: 'ياسمين، ورد، زهر البرتقال', keywords: ['ورد', 'rose', 'ياسمين', 'jasmine', 'floral', 'زهري', 'مسك'] }
+        ]
+      },
+      {
+        key: 'intensity',
+        title: 'تحب الفوحان والثبات يكونوا إزاي؟',
+        subtitle: 'حدد درجة حضور العطر حواليك.',
+        options: [
+          { value: 'soft', label: 'ناعم وقريب من الجلد', hint: 'هادئ ومناسب للأماكن المغلقة', keywords: ['مسك', 'musk', 'soft', 'ناعم'] },
+          { value: 'balanced', label: 'متوازن وثابت', hint: 'حضور واضح من غير إزعاج', keywords: ['woody', 'amber', 'عنبر', 'متوازن'] },
+          { value: 'beast', label: 'فواح جداً وبيعلّم', hint: 'ذيل عطري قوي وثبات طويل', keywords: ['oud', 'عود', 'noir', 'royal', 'intense', 'ملكي'] }
+        ]
+      }
+    ];
+
+    let quizStep = 0;
+    let quizAnswers = {};
+    let appliedPromo = null;
+    let selectedReviewRating = 5;
+    let viewMode = localStorage.getItem('legacy_view_mode') || 'list';
+
+    async function hashPassword(password) {
+      const data = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function readUsers() {
+      try {
+        const list = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY));
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function writeUsers(users) {
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    }
+
+    function readCurrentUser() {
+      try {
+        return JSON.parse(localStorage.getItem(CURRENT_USER_STORAGE_KEY)) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCurrentUser(user) {
+      if (user) {
+        localStorage.setItem(CURRENT_USER_STORAGE_KEY, JSON.stringify(user));
+        localStorage.setItem('aurelia_customer', JSON.stringify({
+          name: user.name,
+          phone: user.phone,
+          address: user.address,
+          email: user.email
+        }));
+      } else {
+        localStorage.removeItem(CURRENT_USER_STORAGE_KEY);
+        localStorage.removeItem('aurelia_customer');
+      }
+    }
+
+    function setAuthError(message) {
+      const box = document.getElementById('auth-error-box');
+      if (!message) {
+        box.textContent = '';
+        box.classList.add('hidden');
+        return;
+      }
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function switchAuthTab(mode) {
+      setAuthError('');
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-tab-login').className = !isSignup ? 'py-2 rounded-lg btn-gold' : 'py-2 rounded-lg text-ivory/75 hover:text-gold';
+      document.getElementById('auth-tab-signup').className = isSignup ? 'py-2 rounded-lg btn-gold' : 'py-2 rounded-lg text-ivory/75 hover:text-gold';
+      document.getElementById('auth-login-form').classList.toggle('hidden', isSignup);
+      document.getElementById('auth-signup-form').classList.toggle('hidden', !isSignup);
+      document.getElementById('login-order-form').classList.add('hidden');
+      document.getElementById('login-modal-title').textContent = isSignup ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+    }
+
+    function openAuthModal(mode = 'login') {
+      loginMode = 'profile';
+      document.getElementById('auth-tabs').classList.remove('hidden');
+      switchAuthTab(mode);
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function openAuthModalFromCheckout(mode = 'signup') {
+      loginMode = 'checkout';
+      document.getElementById('auth-tabs').classList.remove('hidden');
+      switchAuthTab(mode);
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode === 'grid' ? 'grid' : 'list';
+      localStorage.setItem('legacy_view_mode', viewMode);
+      syncViewButtons();
+      renderProducts();
+    }
+
+    function syncViewButtons() {
+      const shell = document.getElementById('products-shell');
+      const listBtn = document.getElementById('view-list-btn');
+      const gridBtn = document.getElementById('view-grid-btn');
+      const isGrid = viewMode === 'grid';
+
+      shell.className = isGrid
+        ? 'max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8 transition-all duration-300'
+        : 'max-w-3xl mx-auto px-3 sm:px-4 py-5 sm:py-8 transition-all duration-300';
+
+      listBtn.className = isGrid
+        ? 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 text-ivory/75 hover:text-gold'
+        : 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 bg-gold text-obsidian';
+
+      gridBtn.className = isGrid
+        ? 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 bg-gold text-obsidian'
+        : 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 text-ivory/75 hover:text-gold';
+    }
+
+    function initAnnouncementBar() {
+      const bar = document.getElementById('announcement-bar');
+      const txtEl = document.getElementById('announcement-text');
+      const imgEl = document.getElementById('announcement-img');
+      const data = JSON.parse(localStorage.getItem('legacy_announcement')) || null;
+
+      if (!data || !data.enabled || (!data.text && !data.image)) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      txtEl.textContent = data.text || '';
+      if (data.image) {
+        imgEl.src = data.image;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
+      bar.classList.remove('hidden');
+    }
+
+    function openQuizModal() {
+      quizStep = 0;
+      quizAnswers = {};
+      renderQuiz();
+      document.getElementById('quiz-modal').classList.remove('hidden');
+    }
+
+    function closeQuizModal() { document.getElementById('quiz-modal').classList.add('hidden'); }
+    function resetQuiz() { quizStep = 0; quizAnswers = {}; renderQuiz(); }
+    function prevQuizStep() { if (quizStep > 0) { quizStep--; renderQuiz(); } }
+
+    function selectQuizOption(stepKey, value) {
+      quizAnswers[stepKey] = value;
+      if (quizStep < quizSteps.length - 1) { quizStep++; renderQuiz(); } else { renderQuizResults(); }
+    }
+
+    function renderQuiz() {
+      const step = quizSteps[quizStep];
+      const total = quizSteps.length;
+      document.getElementById('quiz-step-label').textContent = `السؤال ${quizStep + 1} من ${total}`;
+      document.getElementById('quiz-progress').style.width = `${((quizStep + 1) / total) * 100}%`;
+      document.getElementById('quiz-prev-btn').classList.remove('hidden');
+      document.getElementById('quiz-prev-btn').disabled = quizStep === 0;
+      document.getElementById('quiz-restart-btn').classList.add('hidden');
+
+      const selected = quizAnswers[step.key];
+      document.getElementById('quiz-body').innerHTML = `
+        <div>
+          <h4 class="text-base sm:text-lg font-bold text-ivory">${step.title}</h4>
+          <p class="text-[11px] sm:text-xs text-ivory/55 italic mt-0.5">${step.subtitle}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          ${step.options.map(opt => {
+            const active = selected === opt.value;
+            return `
+              <button type="button" onclick="selectQuizOption('${step.key}', '${opt.value}')"
+                class="text-right p-3 sm:p-4 rounded-xl border transition ${
+                  active ? 'bg-gold/15 border-gold text-gold' : 'bg-obsidian/80 border-gold/20 text-ivory hover:border-gold/60'
+                }">
+                <div class="font-bold text-xs sm:text-sm">${opt.label}</div>
+                ${opt.hint ? `<div class="text-[10px] sm:text-[11px] text-ivory/55 mt-0.5">${opt.hint}</div>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function scoreProductForQuiz(prod) {
+      const text = `${prod.name || ''} ${prod.description || ''}`.toLowerCase();
+      let score = 45;
+      if (prod.occasion && quizAnswers.occasion) {
+        score += prod.occasion === quizAnswers.occasion ? 25 : (prod.occasion === 'any' ? 12 : 0);
+      }
+      if (prod.vibe && quizAnswers.vibe) score += prod.vibe === quizAnswers.vibe ? 30 : 0;
+      if (prod.intensity && quizAnswers.intensity) score += prod.intensity === quizAnswers.intensity ? 20 : 0;
+      ['occasion', 'vibe', 'intensity'].forEach((key, idx) => {
+        const step = quizSteps[idx];
+        const chosen = step.options.find(o => o.value === quizAnswers[key]);
+        if (!chosen || !chosen.keywords) return;
+        const hits = chosen.keywords.filter(kw => text.includes(kw.toLowerCase())).length;
+        score += hits * 8;
+      });
+      return { prod, score: Math.min(99, score) };
+    }
+
+    function renderQuizResults() {
+      document.getElementById('quiz-step-label').textContent = 'الترشيحات الأنسب لذوقك';
+      document.getElementById('quiz-progress').style.width = '100%';
+      document.getElementById('quiz-prev-btn').classList.add('hidden');
+      document.getElementById('quiz-restart-btn').classList.remove('hidden');
+
+      if (!products.length) {
+        document.getElementById('quiz-body').innerHTML = `<p class="text-sm text-ivory/60 text-center py-6">لا توجد عطور متاحة حالياً للترشيح.</p>`;
+        return;
+      }
+
+      const ranked = products.map(scoreProductForQuiz).sort((a, b) => b.score - a.score).slice(0, 3);
+      document.getElementById('quiz-body').innerHTML = ranked.map(({ prod, score }, idx) => {
+        const cover = getCoverImage(prod);
+        const isOut = prod.inStock === false;
+        return `
+          <div class="bg-obsidian/85 border ${idx === 0 ? 'border-gold/60' : 'border-gold/20'} rounded-xl p-3 sm:p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal border border-gold/25 flex items-center justify-center overflow-hidden shrink-0 ${isOut ? 'opacity-60 grayscale-[35%]' : ''}">
+                ${cover ? `<img src="${cover}" alt="${prod.name}" class="w-full h-full object-cover">` : `<span class="text-gold text-xl italic-luxury">L</span>`}
+              </div>
+              <div class="min-w-0">
+                <h5 class="font-bold text-ivory text-xs sm:text-base truncate">${prod.name}</h5>
+                <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                  <span class="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold font-bold">توافق ${score}%</span>
+                  ${isOut ? `<span class="text-[10px] px-2 py-0.5 rounded-full border border-gold/35 bg-charcoal text-gold/80">نفدت الكمية</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="closeQuizModal(); openProductModal(${prod.id});"
+              class="btn-gold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold shrink-0">عرض العطر</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDescriptionLines(desc) {
+      const container = document.getElementById('modal-prod-desc');
+      const lines = String(desc || 'عطر فاخر بتركيز عالٍ.').split('\n');
+      container.setAttribute('dir', 'rtl');
+      container.className = 'text-xs sm:text-sm text-ivory/80 leading-relaxed italic flex flex-col gap-1 w-full';
+
+      container.innerHTML = lines.map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return `<div class="h-1.5"></div>`;
+        const hasArabic = /[\u0600-\u06FF]/.test(trimmed);
+        const isEnglish = !hasArabic && /[A-Za-z]/.test(trimmed);
+        if (isEnglish) {
+          const cleanEng = trimmed.replace(/\s*[▪•·]\s*$/, '').trim();
+          return `<div dir="ltr" style="direction: ltr; text-align: left; unicode-bidi: isolate;" class="w-full block">${cleanEng}</div>`;
+        }
+        return `<div dir="rtl" style="direction: rtl; text-align: right; unicode-bidi: isolate;" class="w-full block">${trimmed}</div>`;
+      }).join('');
+    }
+
+    function renderStarPicker() {
+      const wrap = document.getElementById('star-picker');
+      wrap.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <span onclick="setReviewRating(${n})" class="${n <= selectedReviewRating ? 'text-gold' : 'text-ivory/25'} hover:text-gold transition">★</span>
+      `).join('');
+    }
+
+    function setReviewRating(n) {
+      selectedReviewRating = n;
+      renderStarPicker();
+    }
+
+    function renderProductReviews(productId) {
+      const all = JSON.parse(localStorage.getItem('legacy_reviews')) || [];
+      const approved = all.filter(r => r.productId === productId && r.approved);
+      const listEl = document.getElementById('modal-reviews-list');
+      const avgEl = document.getElementById('modal-reviews-avg');
+
+      if (!approved.length) {
+        avgEl.textContent = '';
+        listEl.innerHTML = `<p class="text-[11px] sm:text-xs text-ivory/45 italic">لا توجد تقييمات منشورة بعد. كن أول من يقيّم هذا العطر.</p>`;
+        return;
+      }
+
+      const avg = (approved.reduce((s, r) => s + Number(r.rating), 0) / approved.length).toFixed(1);
+      avgEl.innerHTML = `<span class="text-gold font-bold">★ ${avg}</span> (${approved.length} تقييم)`;
+
+      listEl.innerHTML = approved.map(r => `
+        <div class="bg-obsidian/70 border border-gold/15 rounded-xl p-2.5 sm:p-3 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ivory">${r.name}</span>
+            <span class="text-gold tracking-wider">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+          </div>
+          <p class="text-ivory/75 leading-relaxed">${r.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('review-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!activeProduct) return;
+      const newRev = {
+        id: Date.now(),
+        productId: activeProduct.id,
+        productName: activeProduct.name,
+        name: document.getElementById('rev-name').value.trim(),
+        rating: selectedReviewRating,
+        comment: document.getElementById('rev-comment').value.trim(),
+        approved: false,
+        date: new Date().toLocaleDateString('ar-EG')
+      };
+      const all = JSON.parse(localStorage.getItem('legacy_reviews')) || [];
+      all.unshift(newRev);
+      localStorage.setItem('legacy_reviews', JSON.stringify(all));
+      e.target.reset();
+      selectedReviewRating = 5;
+      renderStarPicker();
+      showToast('شكراً لتقييمك! سيظهر بعد مراجعة الإدارة');
+    });
+
+    document.getElementById('restock-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!activeProduct) return;
+      const req = {
+        id: Date.now(),
+        productId: activeProduct.id,
+        productName: activeProduct.name,
+        name: document.getElementById('restock-name').value.trim(),
+        phone: document.getElementById('restock-phone').value.trim(),
+        notified: false,
+        date: new Date().toLocaleString('ar-EG')
+      };
+      const all = JSON.parse(localStorage.getItem('legacy_restock_requests')) || [];
+      all.unshift(req);
+      localStorage.setItem('legacy_restock_requests', JSON.stringify(all));
+      e.target.reset();
+      showToast('تم تسجيل رقمك! سنبلغك فور توفر العطر');
+    });
+
+    function showBannerFallback() {
+      const img = document.getElementById('hero-banner-img');
+      const fb = document.getElementById('banner-fallback');
+      if (img) img.classList.add('hidden');
+      if (fb) fb.classList.remove('hidden');
+    }
+
+    function initBanner() {
+      const savedBanner = localStorage.getItem('legacy_banner_img');
+      const img = document.getElementById('hero-banner-img');
+      if (savedBanner && img) img.src = savedBanner;
+    }
+
+    function normalizeProducts(raw) {
+      if (!Array.isArray(raw)) return [];
+      return raw.map(p => {
+        const imgs = Array.isArray(p.images) ? p.images : (p.image ? [p.image] : []);
+        const defIdx = typeof p.defaultImageIdx === 'number' && imgs[p.defaultImageIdx] ? p.defaultImageIdx : 0;
+        const variants = Array.isArray(p.variants) && p.variants.length
+          ? p.variants
+          : [{ size: p.size || "50ml", price: Number(p.price) || 0 }];
+        return {
+          id: p.id,
+          name: p.name,
+          description: p.description || "عطر فاخر بتركيز عالٍ.",
+          inStock: p.inStock !== false,
+          vibe: p.vibe || '',
+          occasion: p.occasion || '',
+          intensity: p.intensity || '',
+          images: imgs,
+          defaultImageIdx: defIdx,
+          variants
+        };
+      });
+    }
+
+    function getCoverImage(p) {
+      const imgs = p.images || [];
+      if (!imgs.length) return '';
+      const idx = (typeof p.defaultImageIdx === 'number' && imgs[p.defaultImageIdx]) ? p.defaultImageIdx : 0;
+      return imgs[idx];
+    }
+
+    const savedProducts = localStorage.getItem('aurelia_products');
+    let products = savedProducts === null ? defaultProducts : normalizeProducts(JSON.parse(savedProducts));
+    let orders = JSON.parse(localStorage.getItem('aurelia_orders')) || [];
+    let customerUser = readCurrentUser() || JSON.parse(localStorage.getItem('aurelia_customer')) || null;
+    let cart = [];
+    let activeProduct = null;
+    let selectedVariantIdx = 0;
+    let activeImageIdx = 0;
+    let loginMode = 'checkout';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function updateProfileButton() {
+      const btn = document.getElementById('profile-btn');
+      btn.textContent = customerUser ? `حسابي (${customerUser.name.split(' ')[0]})` : 'تسجيل الدخول';
+    }
+
+    function openProfileOrLogin() {
+      if (!customerUser) {
+        openAuthModal('login');
+        return;
+      }
+      renderProfileModal();
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfile() { document.getElementById('profile-modal').classList.add('hidden'); }
+
+    function logoutCustomer() {
+      customerUser = null;
+      writeCurrentUser(null);
+      updateProfileButton();
+      closeProfile();
+      showToast('تم تسجيل الخروج');
+    }
+
+    function renderProfileModal() {
+      orders = JSON.parse(localStorage.getItem('aurelia_orders')) || [];
+      document.getElementById('prof-name').textContent = customerUser?.name || '';
+      const emailRow = document.getElementById('prof-email-row');
+      if (customerUser?.email) {
+        document.getElementById('prof-email').textContent = customerUser.email;
+        emailRow.classList.remove('hidden');
+      } else {
+        emailRow.classList.add('hidden');
+      }
+      document.getElementById('prof-phone').textContent = customerUser?.phone || '';
+      document.getElementById('prof-address').textContent = customerUser?.address || '';
+
+      const myOrders = orders.filter(o =>
+        (customerUser?.email && o.customerEmail && o.customerEmail === customerUser.email) ||
+        (customerUser?.phone && o.phone === customerUser.phone) ||
+        (customerUser?.name && o.customer === customerUser.name)
+      );
+
+      const pending = myOrders.filter(o => o.status !== 'completed');
+      const completed = myOrders.filter(o => o.status === 'completed');
+
+      const renderOrderCard = (o, isDone) => `
+        <div class="bg-obsidian/80 border ${isDone ? 'border-emerald-500/30' : 'border-amber-400/30'} rounded-xl p-3 text-xs space-y-1">
+          <div class="flex justify-between items-center border-b border-gold/15 pb-1">
+            <span class="text-gold font-bold">${o.id}</span>
+            <span class="${isDone ? 'text-emerald-400' : 'text-amber-300'} font-bold">${isDone ? 'مكتمل' : 'قيد التنفيذ'}</span>
+          </div>
+          <p class="text-ivory/80">المنتجات: ${o.items.join(' ، ')}</p>
+          ${o.promoCode ? `<p class="text-emerald-300">كود خصم: ${o.promoCode} (-${o.discount} ج.م)</p>` : ''}
+          <div class="flex justify-between text-ivory/50 pt-0.5">
+            <span>${o.date}</span>
+            <span class="text-gold font-bold">${o.total} ج.م</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('prof-pending-orders').innerHTML = pending.length
+        ? pending.map(o => renderOrderCard(o, false)).join('')
+        : `<p class="text-xs text-ivory/40 italic">لا توجد أوردرات قيد التنفيذ حالياً.</p>`;
+
+      document.getElementById('prof-completed-orders').innerHTML = completed.length
+        ? completed.map(o => renderOrderCard(o, true)).join('')
+        : `<p class="text-xs text-ivory/40 italic">لا توجد أوردرات مكتملة بعد.</p>`;
+    }
+
+    function getMinPrice(p) {
+      const prices = (p.variants || []).map(v => Number(v.price) || 0);
+      return prices.length ? Math.min(...prices) : 0;
+    }
+
+    function renderProducts() {
+      const container = document.getElementById('products-list');
+      const isGrid = viewMode === 'grid';
+      container.className = isGrid
+        ? 'grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5'
+        : 'flex flex-col gap-3.5 sm:gap-5';
+
+      if (!products.length) {
+        container.innerHTML = `<p class="text-center text-ivory/50 py-10 col-span-full">لا توجد عطور معروضة حالياً.</p>`;
+        return;
+      }
+
+      container.innerHTML = products.map(p => {
+        const minPrice = getMinPrice(p);
+        const sizesText = (p.variants || []).map(v => v.size).join(' / ');
+        const cover = getCoverImage(p);
+        const isOut = p.inStock === false;
+
+        if (isGrid) {
+          return `
+            <article onclick="openProductModal(${p.id})" class="card-luxury rounded-xl sm:rounded-2xl overflow-hidden flex flex-col cursor-pointer group ${isOut ? 'border-ivory/15' : ''}">
+              <div class="relative aspect-[3/4] w-full bg-obsidian border-b border-gold/20 flex items-center justify-center overflow-hidden ${isOut ? 'opacity-70 grayscale-[40%]' : ''}">
+                ${cover
+                  ? `<img src="${cover}" alt="${p.name}" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">`
+                  : `<span class="text-gold text-4xl sm:text-5xl italic-luxury">L</span>`
+                }
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-charcoal via-charcoal/50 to-transparent"></div>
+                ${isOut
+                  ? `<span class="absolute top-2 right-2 text-[9px] sm:text-[10px] px-2 py-0.5 sm:py-1 rounded-full border border-gold/50 bg-obsidian/90 text-gold font-bold backdrop-blur-sm">نفدت الكمية</span>`
+                  : `<span class="absolute top-2 right-2 text-[9px] sm:text-[10px] px-2 py-0.5 sm:py-1 rounded-full border border-gold/30 bg-obsidian/80 text-gold/90 font-bold backdrop-blur-sm">${sizesText}</span>`
+                }
+              </div>
+
+              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
+                <div>
+                  <h2 class="text-xs sm:text-base font-bold italic ${isOut ? 'text-ivory/75' : 'text-ivory'} leading-snug line-clamp-2">${p.name}</h2>
+                  <p class="text-gold font-bold text-xs sm:text-sm mt-1">يبدأ من ${minPrice} ج.م</p>
+                </div>
+                <div class="flex items-center justify-between pt-1.5 sm:pt-2 border-t border-gold/10 text-[10px] sm:text-xs">
+                  <span class="text-ivory/50 italic truncate">${isOut ? 'إشعار بالتوفر' : sizesText}</span>
+                  <span class="text-gold font-bold shrink-0">${isOut ? 'التفاصيل ←' : 'اختر الحجم ←'}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article onclick="openProductModal(${p.id})" class="card-luxury rounded-xl sm:rounded-2xl p-3.5 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer ${isOut ? 'border-ivory/15' : ''}">
+            <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div class="relative w-14 h-14 sm:w-20 sm:h-20 rounded-xl bg-obsidian border border-gold/25 flex items-center justify-center overflow-hidden shrink-0 ${isOut ? 'opacity-65 grayscale-[40%]' : ''}">
+                ${cover ? `<img src="${cover}" alt="${p.name}" class="w-full h-full object-cover">` : `<span class="text-gold text-xl sm:text-2xl italic-luxury">L</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <h2 class="text-sm sm:text-xl font-bold italic ${isOut ? 'text-ivory/75' : 'text-ivory'} leading-snug truncate">${p.name}</h2>
+                  ${isOut ? `<span class="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full border border-gold/40 bg-obsidian text-gold/90 font-bold">نفدت الكمية</span>` : ''}
+                </div>
+                <p class="text-gold font-bold text-sm sm:text-lg mt-0.5 sm:mt-1 ${isOut ? 'opacity-75' : ''}">يبدأ من ${minPrice} ج.م</p>
+                <span class="text-[10px] sm:text-[11px] text-ivory/50 italic">${sizesText}</span>
+              </div>
+            </div>
+            <span class="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shrink-0 border ${isOut ? 'text-ivory/60 border-ivory/25 bg-obsidian/70' : 'text-gold border-gold/40'}">
+              ${isOut ? 'التفاصيل' : 'اختر الحجم'}
+            </span>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductModal(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      activeProduct = prod;
+      selectedVariantIdx = 0;
+      activeImageIdx = (typeof prod.defaultImageIdx === 'number' && prod.images[prod.defaultImageIdx]) ? prod.defaultImageIdx : 0;
+
+      const isOut = prod.inStock === false;
+      document.getElementById('modal-prod-name').textContent = prod.name;
+      document.getElementById('modal-stock-badge').classList.toggle('hidden', !isOut);
+      document.getElementById('modal-soldout-overlay').classList.toggle('hidden', !isOut);
+      document.getElementById('modal-prod-image').classList.toggle('grayscale-[45%]', isOut);
+      document.getElementById('restock-box').classList.toggle('hidden', !isOut);
+
+      renderDescriptionLines(prod.description || "عطر فاخر بتركيز عالٍ.");
+      renderGallery();
+      renderVariants();
+      selectedReviewRating = 5;
+      renderStarPicker();
+      renderProductReviews(prod.id);
+
+      const addBtn = document.getElementById('modal-add-btn');
+      if (isOut) {
+        addBtn.disabled = true;
+        addBtn.textContent = 'نفدت الكمية حالياً';
+        addBtn.className = 'mobile-btn-lg w-full py-3 rounded-xl font-bold text-sm border border-gold/30 bg-obsidian text-gold/60 cursor-not-allowed';
+        addBtn.onclick = null;
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = 'إضافة إلى السلة';
+        addBtn.className = 'mobile-btn-lg w-full btn-gold py-3 rounded-xl font-bold text-sm';
+        addBtn.onclick = () => {
+          const variant = activeProduct.variants[selectedVariantIdx];
+          cart.push({
+            id: activeProduct.id,
+            name: activeProduct.name,
+            size: variant.size,
+            price: Number(variant.price)
+          });
+          document.getElementById('cart-count').textContent = cart.length;
+          closeProductModal();
+          showToast(`تمت إضافة "${activeProduct.name}" (${variant.size}) للسلة`);
+        };
+      }
+
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function renderGallery() {
+      const imgs = activeProduct.images || [];
+      const imgEl = document.getElementById('modal-prod-image');
+      const phEl = document.getElementById('modal-prod-placeholder');
+      const prevBtn = document.getElementById('prev-img-btn');
+      const nextBtn = document.getElementById('next-img-btn');
+      const thumbsEl = document.getElementById('modal-thumbs');
+
+      if (!imgs.length) {
+        imgEl.classList.add('hidden');
+        phEl.classList.remove('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        thumbsEl.innerHTML = '';
+        return;
+      }
+
+      if (activeImageIdx >= imgs.length) activeImageIdx = 0;
+      imgEl.src = imgs[activeImageIdx];
+      imgEl.alt = activeProduct.name;
+      imgEl.classList.remove('hidden');
+      phEl.classList.add('hidden');
+
+      const hasMany = imgs.length > 1;
+      prevBtn.classList.toggle('hidden', !hasMany);
+      nextBtn.classList.toggle('hidden', !hasMany);
+
+      thumbsEl.innerHTML = hasMany ? imgs.map((src, i) => `
+        <button type="button" onclick="selectImage(${i})"
+          class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border shrink-0 transition ${
+            i === activeImageIdx ? 'border-gold ring-1 ring-gold' : 'border-gold/25 opacity-60 hover:opacity-100'
+          }">
+          <img src="${src}" alt="" class="w-full h-full object-cover">
+        </button>
+      `).join('') : '';
+    }
+
+    function prevImage() {
+      const len = (activeProduct?.images || []).length;
+      if (len < 2) return;
+      activeImageIdx = (activeImageIdx - 1 + len) % len;
+      renderGallery();
+    }
+
+    function nextImage() {
+      const len = (activeProduct?.images || []).length;
+      if (len < 2) return;
+      activeImageIdx = (activeImageIdx + 1) % len;
+      renderGallery();
+    }
+
+    function selectImage(i) { activeImageIdx = i; renderGallery(); }
+
+    function renderVariants() {
+      const variants = activeProduct.variants || [];
+      const container = document.getElementById('modal-variants');
+      const priceEl = document.getElementById('modal-prod-price');
+      const hintEl = document.getElementById('modal-prod-size-hint');
+      const current = variants[selectedVariantIdx] || { size: '', price: 0 };
+      priceEl.textContent = `${current.price} ج.م`;
+      hintEl.textContent = `الحجم المختار: ${current.size}`;
+      container.innerHTML = variants.map((v, idx) => {
+        const active = idx === selectedVariantIdx;
+        return `
+          <button type="button" onclick="selectVariant(${idx})"
+            class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+              active ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-ivory/80 border-gold/30 hover:border-gold'
+            }">
+            ${v.size} — <span dir="rtl">${v.price} ج.م</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(idx) { selectedVariantIdx = idx; renderVariants(); }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); activeProduct = null; }
+
+    function computeCartTotals() {
+      const subtotal = cart.reduce((sum, i) => sum + Number(i.price), 0);
+      if (!appliedPromo) return { subtotal, discount: 0, total: subtotal };
+      const promos = JSON.parse(localStorage.getItem('legacy_promo_codes')) || [];
+      const fresh = promos.find(c => c.code === appliedPromo.code && c.active);
+      if (!fresh || subtotal < (Number(fresh.minTotal) || 0)) return { subtotal, discount: 0, total: subtotal };
+      let discount = fresh.type === 'percent' ? Math.round((subtotal * Number(fresh.value)) / 100) : Number(fresh.value);
+      discount = Math.min(discount, subtotal);
+      return { subtotal, discount, total: subtotal - discount, code: fresh.code };
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('cart-promo-input');
+      const feedback = document.getElementById('promo-feedback');
+      const rawCode = input.value.trim().toUpperCase();
+      if (!rawCode) return;
+
+      const promos = JSON.parse(localStorage.getItem('legacy_promo_codes')) || [];
+      const found = promos.find(c => c.code === rawCode && c.active);
+      const subtotal = cart.reduce((sum, i) => sum + Number(i.price), 0);
+
+      if (!found) {
+        appliedPromo = null;
+        feedback.className = 'text-[11px] flex items-center justify-between text-red-400';
+        feedback.innerHTML = `<span>كود الخصم غير صحيح أو غير مفعّل</span>`;
+        updateCartSummaryUI();
+        return;
+      }
+
+      if (subtotal < (Number(found.minTotal) || 0)) {
+        appliedPromo = null;
+        feedback.className = 'text-[11px] flex items-center justify-between text-amber-300';
+        feedback.innerHTML = `<span>هذا الكود يتطلب حداً أدنى للطلب ${found.minTotal} ج.م</span>`;
+        updateCartSummaryUI();
+        return;
+      }
+
+      appliedPromo = found;
+      const desc = found.type === 'percent' ? `${found.value}%` : `${found.value} ج.م`;
+      feedback.className = 'text-[11px] flex items-center justify-between text-emerald-300';
+      feedback.innerHTML = `
+        <span>تم تطبيق الكود <strong>${found.code}</strong> (خصم ${desc})</span>
+        <button type="button" onclick="removePromoCode()" class="text-red-300 hover:underline">إزالة</button>
+      `;
+      updateCartSummaryUI();
+    }
+
+    function removePromoCode() {
+      appliedPromo = null;
+      document.getElementById('cart-promo-input').value = '';
+      document.getElementById('promo-feedback').className = 'hidden';
+      updateCartSummaryUI();
+    }
+
+    function updateCartSummaryUI() {
+      const { subtotal, discount, total } = computeCartTotals();
+      document.getElementById('cart-subtotal').textContent = `${subtotal} ج.م`;
+      document.getElementById('cart-total').textContent = `${total} ج.م`;
+
+      const row = document.getElementById('cart-discount-row');
+      if (discount > 0 && appliedPromo) {
+        row.classList.remove('hidden');
+        document.getElementById('cart-discount-code').textContent = appliedPromo.code;
+        document.getElementById('cart-discount-amount').textContent = `- ${discount} ج.م`;
+      } else {
+        row.classList.add('hidden');
+      }
+    }
+
+    function openCart() {
+      const itemsEl = document.getElementById('cart-items');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const promoBox = document.getElementById('promo-box');
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p class="text-center text-ivory/50 text-xs sm:text-sm py-4">السلة فارغة حالياً</p>`;
+        checkoutBtn.disabled = true;
+        checkoutBtn.classList.add('opacity-50');
+        promoBox.classList.add('hidden');
+        appliedPromo = null;
+      } else {
+        promoBox.classList.remove('hidden');
+        itemsEl.innerHTML = cart.map((item, idx) => `
+          <div class="flex items-center justify-between bg-obsidian/70 border border-gold/15 rounded-lg p-2.5 sm:p-3 gap-2">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold italic text-ivory truncate">${item.name}</p>
+              <p class="text-[11px] sm:text-xs text-ivory/60 italic">الحجم: ${item.size} — <span class="text-gold font-bold">${item.price} ج.م</span></p>
+            </div>
+            <button onclick="removeFromCart(${idx})" class="text-[11px] sm:text-xs text-red-400 hover:underline shrink-0">حذف</button>
+          </div>
+        `).join('');
+        checkoutBtn.disabled = false;
+        checkoutBtn.classList.remove('opacity-50');
+      }
+      updateCartSummaryUI();
+      document.getElementById('cart-modal').classList.remove('hidden');
+    }
+
+    function closeCart() { document.getElementById('cart-modal').classList.add('hidden'); }
+    function removeFromCart(idx) { cart.splice(idx, 1); document.getElementById('cart-count').textContent = cart.length; openCart(); }
+
+    function fillLoginInputs() {
+      if (!customerUser) return;
+      document.getElementById('cust-name').value = customerUser.name || '';
+      document.getElementById('cust-phone').value = customerUser.phone || '';
+      document.getElementById('cust-address').value = customerUser.address || '';
+    }
+
+    function startCheckout() {
+      if (!cart.length) return;
+      closeCart();
+      loginMode = 'checkout';
+      setAuthError('');
+      fillLoginInputs();
+      document.getElementById('checkout-auth-hint').classList.toggle('hidden', !!customerUser);
+      document.getElementById('auth-tabs').classList.add('hidden');
+      document.getElementById('auth-login-form').classList.add('hidden');
+      document.getElementById('auth-signup-form').classList.add('hidden');
+      document.getElementById('login-order-form').classList.remove('hidden');
+      document.getElementById('login-modal-title').textContent = 'تسجيل الدخول لإتمام الطلب';
+      document.getElementById('login-submit-btn').textContent = 'تأكيد وإرسال الأوردر';
+      document.getElementById('login-modal').classList.remove('hidden');
+    }
+
+    function closeLogin() { document.getElementById('login-modal').classList.add('hidden'); }
+
+    document.getElementById('auth-signup-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      setAuthError('');
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const phone = document.getElementById('signup-phone').value.trim().replace(/\s+/g, '');
+      const address = document.getElementById('signup-address').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirm = document.getElementById('signup-confirm').value;
+
+      if (name.length < 2) return setAuthError('اكتب الاسم الكامل بشكل صحيح.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+      if (!/^01[0125][0-9]{8}$/.test(phone)) return setAuthError('رقم الموبايل يجب أن يكون 11 رقماً (مثال: 01xxxxxxxxx).');
+      if (address.length < 6) return setAuthError('اكتب العنوان بالتفصيل.');
+      if (password.length < 6) return setAuthError('كلمة المرور يجب ألا تقل عن 6 أحرف.');
+      if (password !== confirm) return setAuthError('تأكيد كلمة المرور غير مطابق.');
+
+      const users = readUsers();
+      if (users.some(u => u.email === email)) {
+        return setAuthError('هذا البريد الإلكتروني مسجل بالفعل. انتقل إلى تسجيل الدخول.');
+      }
+
+      const passwordHash = await hashPassword(password);
+      const record = { id: Date.now(), name, email, phone, address, passwordHash };
+      users.push(record);
+      writeUsers(users);
+
+      customerUser = { id: record.id, name, email, phone, address };
+      writeCurrentUser(customerUser);
+      updateProfileButton();
+      e.target.reset();
+
+      if (loginMode === 'checkout' && cart.length) {
+        startCheckout();
+        showToast('تم إنشاء الحساب وتعبئة بيانات الشحن');
+      } else {
+        closeLogin();
+        showToast('تم إنشاء الحساب وحفظ بياناتك');
+      }
+    });
+
+    document.getElementById('auth-login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      setAuthError('');
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      if (!email || !password) return setAuthError('أدخل البريد الإلكتروني وكلمة المرور.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setAuthError('صيغة البريد الإلكتروني غير صحيحة.');
+
+      const user = readUsers().find(u => u.email === email);
+      if (!user) return setAuthError('لا يوجد حساب بهذا البريد الإلكتروني. أنشئ حساباً أولاً.');
+
+      const passwordHash = await hashPassword(password);
+      if (passwordHash !== user.passwordHash) return setAuthError('كلمة المرور غير صحيحة.');
+
+      customerUser = { id: user.id, name: user.name, email: user.email, phone: user.phone, address: user.address };
+      writeCurrentUser(customerUser);
+      updateProfileButton();
+      e.target.reset();
+
+      if (loginMode === 'checkout' && cart.length) {
+        startCheckout();
+        showToast('تم تسجيل الدخول وتعبئة بيانات الشحن');
+      } else {
+        closeLogin();
+        showToast('تم تسجيل الدخول بنجاح');
+      }
+    });
+
+    document.getElementById('login-order-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim().replace(/\s+/g, '');
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (name.length < 2 || !/^01[0125][0-9]{8}$/.test(phone) || address.length < 6) {
+        return setAuthError('تحقق من الاسم ورقم الموبايل (11 رقم) والعنوان التفصيلي.');
+      }
+
+      const userData = {
+        id: customerUser?.id || Date.now(),
+        email: customerUser?.email || '',
+        name,
+        phone,
+        address
+      };
+      customerUser = userData;
+      writeCurrentUser(customerUser);
+      updateProfileButton();
+
+      if (loginMode === 'profile') {
+        closeLogin();
+        renderProfileModal();
+        document.getElementById('profile-modal').classList.remove('hidden');
+        showToast('تم تسجيل الدخول');
+        return;
+      }
+
+      const { discount, total, code } = computeCartTotals();
+      const newOrder = {
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        customer: userData.name,
+        customerEmail: userData.email,
+        phone: userData.phone,
+        address: userData.address,
+        items: cart.map(i => `${i.name} (${i.size} - ${i.price} ج.م)`),
+        promoCode: discount > 0 ? code : null,
+        discount,
+        total,
+        status: 'pending',
+        date: new Date().toLocaleString('ar-EG')
+      };
+      orders = JSON.parse(localStorage.getItem('aurelia_orders')) || [];
+      orders.unshift(newOrder);
+      localStorage.setItem('aurelia_orders', JSON.stringify(orders));
+      cart = [];
+      appliedPromo = null;
+      document.getElementById('cart-count').textContent = '0';
+      closeLogin();
+      showToast(`تم تأكيد طلبك بنجاح (${newOrder.id})`);
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'aurelia_products') {
+        products = e.newValue === null ? [] : normalizeProducts(JSON.parse(e.newValue));
+        renderProducts();
+      }
+      if (e.key === 'legacy_banner_img') initBanner();
+      if (e.key === 'legacy_announcement') initAnnouncementBar();
+      if (e.key === 'aurelia_orders' && !document.getElementById('profile-modal').classList.contains('hidden')) {
+        renderProfileModal();
+      }
+      if (e.key === 'legacy_promo_codes' && !document.getElementById('cart-modal').classList.contains('hidden')) {
+        updateCartSummaryUI();
+      }
+      if (e.key === 'legacy_reviews' && activeProduct) {
+        renderProductReviews(activeProduct.id);
+      }
+      if (e.key === CURRENT_USER_STORAGE_KEY) {
+        customerUser = readCurrentUser();
+        updateProfileButton();
+      }
+    });
+
+    initAnnouncementBar();
+    initBanner();
+    updateProfileButton();
+    syncViewButtons();
+    renderProducts();
+  </script>
+</body>
+</html>
