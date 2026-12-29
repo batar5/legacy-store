@@ -72,13 +72,6 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <div id="announcement-bar" class="hidden w-full bg-gradient-to-r from-[#1A160C] via-[#261E0D] to-[#1A160C] border-b border-gold/30 px-3 py-1.5 sm:py-2 text-center">
-    <div class="max-w-6xl mx-auto flex items-center justify-center gap-2 flex-wrap text-[11px] sm:text-sm text-ivory">
-      <img id="announcement-img" src="" alt="" class="hidden w-5 h-5 sm:w-6 sm:h-6 rounded object-cover border border-gold/40">
-      <span id="announcement-text" class="font-semibold tracking-wide"></span>
-    </div>
-  </div>
-
   <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-gold/20">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 flex items-center justify-between gap-1.5 sm:gap-2">
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -242,20 +235,27 @@
         <div id="modal-prod-desc" dir="rtl" class="text-xs sm:text-sm text-ivory/80 leading-relaxed italic flex flex-col gap-1 w-full"></div>
       </div>
       <div class="border-t border-gold/20 pt-3 sm:pt-4 space-y-2.5 sm:space-y-3">
-        <div class="flex items-center justify-between">
-          <p class="text-xs text-gold/90 font-bold">تقييمات العملاء</p>
-          <span id="modal-reviews-avg" class="text-[11px] sm:text-xs text-ivory/70"></span>
+        <button type="button" id="reviews-toggle-btn" onclick="toggleReviewsAccordion()" aria-expanded="false"
+          class="w-full flex items-center justify-between bg-obsidian/70 hover:bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 transition text-right">
+          <span class="text-xs sm:text-sm text-gold/95 font-bold flex items-center gap-2">
+            <span>تقييمات العملاء</span>
+            <span id="modal-reviews-avg" class="text-[11px] sm:text-xs text-ivory/70 font-normal"></span>
+          </span>
+          <span id="reviews-toggle-arrow" class="text-gold text-xs transition-transform duration-200">▾</span>
+        </button>
+
+        <div id="reviews-accordion-panel" class="hidden space-y-2.5 sm:space-y-3 pt-1">
+          <div id="modal-reviews-list" class="space-y-2 max-h-44 overflow-y-auto custom-scroll"></div>
+          <form id="review-form" class="bg-obsidian/70 border border-gold/20 rounded-xl p-3 space-y-2">
+            <p class="text-[11px] font-bold text-gold/90">أضف تقييمك</p>
+            <div class="flex items-center justify-between gap-2">
+              <input type="text" id="rev-name" required placeholder="اسمك" class="flex-1 bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
+              <div id="star-picker" class="flex items-center gap-0.5 text-base sm:text-lg cursor-pointer select-none" dir="ltr"></div>
+            </div>
+            <textarea id="rev-comment" required rows="2" placeholder="اكتب رأيك في العطر..." class="w-full bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold"></textarea>
+            <button type="submit" class="w-full py-1.5 rounded-lg border border-gold/45 text-gold text-xs font-bold hover:bg-gold/10 transition">إرسال التقييم</button>
+          </form>
         </div>
-        <div id="modal-reviews-list" class="space-y-2 max-h-44 overflow-y-auto custom-scroll"></div>
-        <form id="review-form" class="bg-obsidian/70 border border-gold/20 rounded-xl p-3 space-y-2">
-          <p class="text-[11px] font-bold text-gold/90">أضف تقييمك</p>
-          <div class="flex items-center justify-between gap-2">
-            <input type="text" id="rev-name" required placeholder="اسمك" class="flex-1 bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold">
-            <div id="star-picker" class="flex items-center gap-0.5 text-base sm:text-lg cursor-pointer select-none" dir="ltr"></div>
-          </div>
-          <textarea id="rev-comment" required rows="2" placeholder="اكتب رأيك في العطر..." class="w-full bg-charcoal border border-gold/25 rounded-lg px-3 py-1.5 text-xs text-ivory focus:outline-none focus:border-gold"></textarea>
-          <button type="submit" class="w-full py-1.5 rounded-lg border border-gold/45 text-gold text-xs font-bold hover:bg-gold/10 transition">إرسال التقييم</button>
-        </form>
       </div>
     </div>
   </div>
@@ -477,7 +477,6 @@
       if (!snap.exists()) {
         products = [];
         orders = [];
-        initAnnouncementBar();
         initBanner();
         renderProducts();
         return;
@@ -486,7 +485,6 @@
       cloudState = { ...cloudState, ...data };
       products = Array.isArray(data.products) ? normalizeProducts(data.products) : [];
       orders = Array.isArray(data.orders) ? data.orders : [];
-      initAnnouncementBar();
       initBanner();
       renderProducts();
       if (!document.getElementById('profile-modal').classList.contains('hidden')) renderProfileModal();
@@ -547,14 +545,6 @@
       gridBtn.className = isGrid ? 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 bg-gold text-obsidian' : 'px-2.5 sm:px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition flex items-center gap-1 text-ivory/75 hover:text-gold';
     }
 
-    function initAnnouncementBar() {
-      const bar = document.getElementById('announcement-bar'), txtEl = document.getElementById('announcement-text'), imgEl = document.getElementById('announcement-img');
-      const data = cloudState.announcement;
-      if (!data || !data.enabled || (!data.text && !data.image)) return bar.classList.add('hidden');
-      txtEl.textContent = data.text || '';
-      if (data.image) { imgEl.src = data.image; imgEl.classList.remove('hidden'); } else imgEl.classList.add('hidden');
-      bar.classList.remove('hidden');
-    }
     window.showBannerFallback = () => {
       document.getElementById('hero-banner-img')?.classList.add('hidden');
       document.getElementById('banner-fallback')?.classList.remove('hidden');
@@ -633,6 +623,16 @@
       }).join('');
     }
 
+    window.toggleReviewsAccordion = () => {
+      const panel = document.getElementById('reviews-accordion-panel');
+      const arrow = document.getElementById('reviews-toggle-arrow');
+      const btn = document.getElementById('reviews-toggle-btn');
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      btn.setAttribute('aria-expanded', String(isHidden));
+      arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    };
+
     window.openProductModal = (id) => {
       const prod = products.find(p => p.id === id); if (!prod) return;
       activeProduct = prod; selectedVariantIdx = 0; activeImageIdx = (typeof prod.defaultImageIdx === 'number' && prod.images[prod.defaultImageIdx]) ? prod.defaultImageIdx : 0;
@@ -644,6 +644,14 @@
       document.getElementById('restock-box').classList.toggle('hidden', !isOut);
       renderDescriptionLines(prod.description || "عطر فاخر بتركيز عالٍ.");
       renderGallery(); renderVariants(); selectedReviewRating = 5; renderStarPicker(); renderProductReviews(prod.id);
+
+      const revPanel = document.getElementById('reviews-accordion-panel');
+      const revArrow = document.getElementById('reviews-toggle-arrow');
+      const revBtn = document.getElementById('reviews-toggle-btn');
+      revPanel.classList.add('hidden');
+      revBtn.setAttribute('aria-expanded', 'false');
+      revArrow.style.transform = 'rotate(0deg)';
+
       const addBtn = document.getElementById('modal-add-btn');
       if (isOut) { addBtn.disabled = true; addBtn.textContent = 'نفدت الكمية حالياً'; addBtn.className = 'mobile-btn-lg w-full py-3 rounded-xl font-bold text-sm border border-gold/30 bg-obsidian text-gold/60 cursor-not-allowed'; addBtn.onclick = null; }
       else {
@@ -711,23 +719,52 @@
     }
     function scoreProductForQuiz(prod) {
       const text = `${prod.name || ''} ${prod.description || ''}`.toLowerCase();
-      let score = 45;
-      if (prod.occasion && quizAnswers.occasion) score += prod.occasion === quizAnswers.occasion ? 25 : (prod.occasion === 'any' ? 12 : 0);
-      if (prod.vibe && quizAnswers.vibe) score += prod.vibe === quizAnswers.vibe ? 30 : 0;
-      if (prod.intensity && quizAnswers.intensity) score += prod.intensity === quizAnswers.intensity ? 20 : 0;
-      ['occasion', 'vibe', 'intensity'].forEach((key, idx) => {
-        const chosen = quizSteps[idx].options.find(o => o.value === quizAnswers[key]);
-        if (chosen?.keywords) score += chosen.keywords.filter(kw => text.includes(kw.toLowerCase())).length * 8;
+      let points = 0;
+      let maxPoints = 0;
+      let exactMatches = 0;
+
+      const criteria = [
+        { key: 'vibe', weight: 45, field: prod.vibe },
+        { key: 'occasion', weight: 35, field: prod.occasion },
+        { key: 'intensity', weight: 20, field: prod.intensity }
+      ];
+
+      criteria.forEach((c) => {
+        const chosenVal = quizAnswers[c.key];
+        if (!chosenVal) return;
+        maxPoints += c.weight;
+
+        if (c.field === chosenVal) {
+          points += c.weight;
+          exactMatches += 1;
+        } else if (c.key === 'occasion' && c.field === 'any') {
+          points += Math.round(c.weight * 0.55);
+        } else if (c.field) {
+          points -= Math.round(c.weight * 0.25);
+        }
+
+        const stepObj = quizSteps.find(s => s.key === c.key);
+        const opt = stepObj?.options.find(o => o.value === chosenVal);
+        if (opt?.keywords?.some(kw => text.includes(kw.toLowerCase()))) {
+          points += c.field ? 4 : 8;
+        }
       });
-      return { prod, score: Math.min(99, score) };
+
+      const rawPercent = maxPoints > 0 ? Math.round((Math.max(0, points) / maxPoints) * 100) : 0;
+      const score = Math.max(0, Math.min(99, rawPercent));
+      return { prod, score, exactMatches };
     }
     function renderQuizResults() {
       document.getElementById('quiz-step-label').textContent = 'الترشيحات الأنسب لذوقك'; document.getElementById('quiz-progress').style.width = '100%';
       document.getElementById('quiz-prev-btn').classList.add('hidden'); document.getElementById('quiz-restart-btn').classList.remove('hidden');
-      const ranked = products.map(scoreProductForQuiz).sort((a, b) => b.score - a.score).slice(0, 3);
-      document.getElementById('quiz-body').innerHTML = ranked.length ? ranked.map(({ prod, score }, idx) => {
+      const ranked = products
+        .map(scoreProductForQuiz)
+        .sort((a, b) => (b.exactMatches - a.exactMatches) || (b.score - a.score))
+        .slice(0, 3);
+      document.getElementById('quiz-body').innerHTML = ranked.length ? ranked.map(({ prod, score, exactMatches }, idx) => {
         const cover = getCoverImage(prod), isOut = prod.inStock === false;
-        return `<div class="bg-obsidian/85 border ${idx === 0 ? 'border-gold/60' : 'border-gold/20'} rounded-xl p-3 sm:p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal border border-gold/25 flex items-center justify-center overflow-hidden shrink-0 ${isOut ? 'opacity-60 grayscale-[35%]' : ''}">${cover ? `<img src="${cover}" alt="${prod.name}" class="w-full h-full object-cover">` : `<span class="text-gold text-xl italic-luxury">L</span>`}</div><div class="min-w-0"><h5 class="font-bold text-ivory text-xs sm:text-base truncate">${prod.name}</h5><div class="flex items-center gap-1.5 flex-wrap mt-0.5"><span class="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold font-bold">توافق ${score}%</span>${isOut ? `<span class="text-[10px] px-2 py-0.5 rounded-full border border-gold/35 bg-charcoal text-gold/80">نفدت الكمية</span>` : ''}</div></div></div><button type="button" onclick="closeQuizModal(); openProductModal(${prod.id});" class="btn-gold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold shrink-0">عرض العطر</button></div>`;
+        const matchLabel = exactMatches === 3 ? 'تطابق كامل' : exactMatches > 0 ? `توافق ${score}%` : `الأقرب (${score}%)`;
+        return `<div class="bg-obsidian/85 border ${idx === 0 ? 'border-gold/60' : 'border-gold/20'} rounded-xl p-3 sm:p-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-charcoal border border-gold/25 flex items-center justify-center overflow-hidden shrink-0 ${isOut ? 'opacity-60 grayscale-[35%]' : ''}">${cover ? `<img src="${cover}" alt="${prod.name}" class="w-full h-full object-cover">` : `<span class="text-gold text-xl italic-luxury">L</span>`}</div><div class="min-w-0"><h5 class="font-bold text-ivory text-xs sm:text-base truncate">${prod.name}</h5><div class="flex items-center gap-1.5 flex-wrap mt-0.5"><span class="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-gold/15 text-gold font-bold">${matchLabel}</span>${isOut ? `<span class="text-[10px] px-2 py-0.5 rounded-full border border-gold/35 bg-charcoal text-gold/80">نفدت الكمية</span>` : ''}</div></div></div><button type="button" onclick="closeQuizModal(); openProductModal(${prod.id});" class="btn-gold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold shrink-0">عرض العطر</button></div>`;
       }).join('') : `<p class="text-center text-ivory/50 text-sm py-4">لا توجد عطور متاحة حالياً.</p>`;
     }
 
