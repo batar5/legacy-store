@@ -64,7 +64,7 @@
     @media (max-width: 639px) {
       .mobile-modal-card { padding: 1rem !important; border-radius: 1rem !important; gap: 0.875rem !important; }
       .mobile-modal-title { font-size: 1.25rem !important; line-height: 1.35 !important; }
-      .mobile-img-stage { min-height: 11rem !important; max-height: 16rem !important; }
+      .mobile-img-stage { height: 12.25rem !important; }
       .mobile-price { font-size: 1.2rem !important; }
       .mobile-btn-lg { padding-top: 0.65rem !important; padding-bottom: 0.65rem !important; font-size: 0.8125rem !important; }
     }
@@ -79,6 +79,7 @@
         <span class="hidden sm:inline text-xs text-ivory/60 border-r border-gold/30 pr-3 italic">للعطور الفاخرة</span>
       </div>
 
+      <!-- قائمة الديسكتوب (كما هي) -->
       <div class="hidden sm:flex items-center gap-2 shrink-0">
         <button onclick="openQuizModal()"
           class="px-3.5 py-1.5 rounded-full text-sm font-bold border border-gold/55 bg-gold/10 text-gold hover:bg-gold/20 transition whitespace-nowrap">
@@ -96,6 +97,7 @@
         </button>
       </div>
 
+      <!-- زر المينيو للموبايل فقط -->
       <div class="flex sm:hidden items-center gap-1.5 shrink-0">
         <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-label="فتح القائمة"
           class="relative px-3 py-1.5 rounded-full border border-gold/50 bg-charcoal text-gold text-xs font-bold flex items-center gap-1.5 hover:bg-gold/10 transition">
@@ -106,6 +108,7 @@
       </div>
     </div>
 
+    <!-- القائمة المنسدلة للموبايل فقط -->
     <div id="mobile-menu-backdrop" onclick="closeMobileMenu()" class="hidden sm:hidden fixed inset-0 top-[57px] z-30 bg-black/60 backdrop-blur-[2px]"></div>
     <div id="mobile-menu-panel" class="hidden sm:hidden relative z-40 border-t border-gold/20 bg-charcoal/98 px-3 py-3 space-y-2 shadow-2xl fade-in">
       <button type="button" onclick="closeMobileMenu(); openQuizModal();"
@@ -200,14 +203,14 @@
         <button onclick="closeProductModal()" class="text-ivory/60 hover:text-gold text-2xl leading-none">×</button>
       </div>
       <div class="space-y-2">
-        <div class="mobile-img-stage relative w-full min-h-[12rem] max-h-72 rounded-xl bg-gradient-to-b from-obsidian via-charcoal to-obsidian border border-gold/25 flex items-center justify-center overflow-hidden p-2">
-          <img id="modal-prod-image" src="" alt="" class="hidden relative z-10 w-full h-full max-h-[17rem] object-contain transition duration-300">
-          <span id="modal-prod-placeholder" class="relative z-10 text-gold text-4xl sm:text-5xl italic-luxury py-12">L</span>
-          <div id="modal-soldout-overlay" class="hidden absolute inset-0 z-20 bg-obsidian/55 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
+        <div class="mobile-img-stage relative w-full h-60 rounded-xl bg-obsidian border border-gold/25 flex items-center justify-center overflow-hidden">
+          <img id="modal-prod-image" src="" alt="" class="hidden w-full h-full object-cover object-center transition duration-300">
+          <span id="modal-prod-placeholder" class="text-gold text-4xl sm:text-5xl italic-luxury">L</span>
+          <div id="modal-soldout-overlay" class="hidden absolute inset-0 bg-obsidian/55 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
             <span class="px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-gold/60 bg-obsidian/90 text-gold text-xs sm:text-sm font-bold tracking-wide shadow-lg">نفدت الكمية حالياً</span>
           </div>
-          <button id="prev-img-btn" type="button" onclick="prevImage()" class="hidden absolute z-30 right-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">→</button>
-          <button id="next-img-btn" type="button" onclick="nextImage()" class="hidden absolute z-30 left-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">←</button>
+          <button id="prev-img-btn" type="button" onclick="prevImage()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">→</button>
+          <button id="next-img-btn" type="button" onclick="nextImage()" class="hidden absolute left-2 top-1/2 -translate-y-1/2 bg-obsidian/80 border border-gold/40 text-gold w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center hover:bg-gold hover:text-obsidian transition">←</button>
         </div>
         <div id="modal-thumbs" class="custom-scroll flex gap-2 overflow-x-auto pb-1"></div>
       </div>
@@ -662,10 +665,9 @@
       const imgs = activeProduct.images || [], imgEl = document.getElementById('modal-prod-image'), phEl = document.getElementById('modal-prod-placeholder'), prevBtn = document.getElementById('prev-img-btn'), nextBtn = document.getElementById('next-img-btn'), thumbsEl = document.getElementById('modal-thumbs');
       if (!imgs.length) { imgEl.classList.add('hidden'); phEl.classList.remove('hidden'); prevBtn.classList.add('hidden'); nextBtn.classList.add('hidden'); thumbsEl.innerHTML = ''; return; }
       if (activeImageIdx >= imgs.length) activeImageIdx = 0;
-      imgEl.src = imgs[activeImageIdx]; imgEl.alt = activeProduct.name; imgEl.classList.remove('hidden');
-      phEl.classList.add('hidden');
+      imgEl.src = imgs[activeImageIdx]; imgEl.alt = activeProduct.name; imgEl.classList.remove('hidden'); phEl.classList.add('hidden');
       const hasMany = imgs.length > 1; prevBtn.classList.toggle('hidden', !hasMany); nextBtn.classList.toggle('hidden', !hasMany);
-      thumbsEl.innerHTML = hasMany ? imgs.map((s, i) => `<button type="button" onclick="selectImage(${i})" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border shrink-0 transition ${i === activeImageIdx ? 'border-gold ring-1 ring-gold' : 'border-gold/25 opacity-60 hover:opacity-100'}"><img src="${s}" alt="" class="w-full h-full object-cover"></button>`).join('') : '';
+      thumbsEl.innerHTML = hasMany ? imgs.map((src, i) => `<button type="button" onclick="selectImage(${i})" class="w-12 h-12 sm:w-14 sm:h-14 rounded-lg overflow-hidden border shrink-0 transition ${i === activeImageIdx ? 'border-gold ring-1 ring-gold' : 'border-gold/25 opacity-60 hover:opacity-100'}"><img src="${src}" alt="" class="w-full h-full object-cover"></button>`).join('') : '';
     }
     window.prevImage = () => { const l = (activeProduct?.images || []).length; if (l < 2) return; activeImageIdx = (activeImageIdx - 1 + l) % l; renderGallery(); };
     window.nextImage = () => { const l = (activeProduct?.images || []).length; if (l < 2) return; activeImageIdx = (activeImageIdx + 1) % l; renderGallery(); };
@@ -717,30 +719,48 @@
     }
     function scoreProductForQuiz(prod) {
       const text = `${prod.name || ''} ${prod.description || ''}`.toLowerCase();
-      let points = 0, maxPoints = 0, exactMatches = 0;
+      let points = 0;
+      let maxPoints = 0;
+      let exactMatches = 0;
+
       const criteria = [
         { key: 'vibe', weight: 45, field: prod.vibe },
         { key: 'occasion', weight: 35, field: prod.occasion },
         { key: 'intensity', weight: 20, field: prod.intensity }
       ];
+
       criteria.forEach((c) => {
         const chosenVal = quizAnswers[c.key];
         if (!chosenVal) return;
         maxPoints += c.weight;
-        if (c.field === chosenVal) { points += c.weight; exactMatches += 1; }
-        else if (c.key === 'occasion' && c.field === 'any') { points += Math.round(c.weight * 0.55); }
-        else if (c.field) { points -= Math.round(c.weight * 0.25); }
+
+        if (c.field === chosenVal) {
+          points += c.weight;
+          exactMatches += 1;
+        } else if (c.key === 'occasion' && c.field === 'any') {
+          points += Math.round(c.weight * 0.55);
+        } else if (c.field) {
+          points -= Math.round(c.weight * 0.25);
+        }
+
         const stepObj = quizSteps.find(s => s.key === c.key);
         const opt = stepObj?.options.find(o => o.value === chosenVal);
-        if (opt?.keywords?.some(kw => text.includes(kw.toLowerCase()))) points += c.field ? 4 : 8;
+        if (opt?.keywords?.some(kw => text.includes(kw.toLowerCase()))) {
+          points += c.field ? 4 : 8;
+        }
       });
+
       const rawPercent = maxPoints > 0 ? Math.round((Math.max(0, points) / maxPoints) * 100) : 0;
-      return { prod, score: Math.max(0, Math.min(99, rawPercent)), exactMatches };
+      const score = Math.max(0, Math.min(99, rawPercent));
+      return { prod, score, exactMatches };
     }
     function renderQuizResults() {
       document.getElementById('quiz-step-label').textContent = 'الترشيحات الأنسب لذوقك'; document.getElementById('quiz-progress').style.width = '100%';
       document.getElementById('quiz-prev-btn').classList.add('hidden'); document.getElementById('quiz-restart-btn').classList.remove('hidden');
-      const ranked = products.map(scoreProductForQuiz).sort((a, b) => (b.exactMatches - a.exactMatches) || (b.score - a.score)).slice(0, 3);
+      const ranked = products
+        .map(scoreProductForQuiz)
+        .sort((a, b) => (b.exactMatches - a.exactMatches) || (b.score - a.score))
+        .slice(0, 3);
       document.getElementById('quiz-body').innerHTML = ranked.length ? ranked.map(({ prod, score, exactMatches }, idx) => {
         const cover = getCoverImage(prod), isOut = prod.inStock === false;
         const matchLabel = exactMatches === 3 ? 'تطابق كامل' : exactMatches > 0 ? `توافق ${score}%` : `الأقرب (${score}%)`;
